@@ -49,9 +49,9 @@
 | 20 | Remotion 9:16 Composition (`src/remotion/`) | Prototype Pipeline | ✅ Completed | Ken Burns motion, transitions, subtitles, `0.65` vol |
 | 21 | Remotion Render Sandbox Wrapper (`src/sandbox/render.ts`) | Prototype Pipeline | ✅ Completed | Verified 1080×1920 MP4 output |
 | 22 | Inngest Workflow Skeleton (`src/inngest/`) | Prototype Pipeline | ✅ Completed | Step-based orchestration ready for SaaS |
-| 23 | Next.js (App Router) + Tailwind + shadcn/ui Setup | Milestone 1 (Foundation) | ⏳ Pending | Core web app scaffold |
-| 24 | Light / Dark Theme Toggle & Tokens | Milestone 1 (Foundation) | ⏳ Pending | `#f9f9ff` / `#0B0F19` + `#635bff` accent |
-| 25 | MongoDB + Mongoose Connection & Schemas | Milestone 1 (Foundation) | ⏳ Pending | Implement all 7 collections + indexes |
+| 23 | Next.js (App Router) + Tailwind + shadcn/ui Setup | Milestone 1 (Foundation) | ✅ Completed | Core web app scaffold (`next`, Tailwind v4, `Button`/`Card`, `components.json`) |
+| 24 | Light / Dark Theme Toggle & Tokens | Milestone 1 (Foundation) | ✅ Completed | `#f9f9ff` / `#0B0F19` + `#635bff` accent + `ThemeToggle` |
+| 25 | MongoDB + Mongoose Connection & Schemas | Milestone 1 (Foundation) | ✅ Completed | `src/db/connect.ts` + all 7 models & indexes in `src/db/models/` |
 | 26 | S3 / Cloudflare R2 Storage Client | Milestone 1 (Foundation) | ⏳ Pending | Upload, presigned URLs & asset cleanup |
 | 27 | AES-256-GCM Token Encryption Utility | Milestone 1 (Foundation) | ⏳ Pending | Encrypt Instagram OAuth tokens at rest |
 | 28 | User Sign Up (`POST /api/auth/register`) & UI | Milestone 1 (Auth) | ⏳ Pending | Email, password hashing, validation |
