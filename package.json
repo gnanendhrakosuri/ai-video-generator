@@ -1,0 +1,36 @@
+{
+  "name": "ai-video-pipeline-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "tsx watch src/server.ts",
+    "dev:inngest": "npx inngest-cli@latest dev -u http://localhost:3001/api/inngest",
+    "remotion:studio": "npx remotion studio src/remotion/index.ts",
+    "test:pipeline": "tsx src/scripts/run-prototype.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.280",
+    "@remotion/media-utils": "^4.0.280",
+    "@remotion/renderer": "^4.0.280",
+    "@remotion/transitions": "^4.0.280",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "inngest": "^3.35.0",
+    "msedge-tts": "^2.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.280",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.280",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

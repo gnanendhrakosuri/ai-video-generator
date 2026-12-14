@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep .env.example tracked)
+.env
+.env*.local
+
+# Build & Framework caches
+.next/
+dist/
+.remotion/
+.inngest/
+
+# Generated local media & prototype outputs
+output/
+public/assets/
+
+# Logs & OS files
+*.log
+.DS_Store
