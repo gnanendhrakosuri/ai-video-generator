@@ -14,7 +14,7 @@
 | **1. Architecture & Planning Docs** | ✅ Completed | PRD, SDD, Prototype Design, MongoDB Design, API Design, Status |
 | **2. UI/UX Designs (Google Stitch)** | ✅ Completed | 7 Creative AI Studio screens + StitchMCP connected |
 | **3. Core Video Pipeline Prototype** | ✅ Completed | Gemini + Edge TTS + Remotion 9:16 MP4 verified |
-| **4. SaaS Foundation (Next.js + MongoDB + Storage)** | ⏳ Pending | Milestone 1 |
+| **4. SaaS Foundation (Next.js + MongoDB + Storage)** | 🟡 In Progress | Next.js, Theme & MongoDB done (#23–#25); R2/S3 & encryption pending |
 | **5. Auth & User Management** | ⏳ Pending | Milestone 1 |
 | **6. UI Pages & Theme (Stitch → Next.js)** | ⏳ Pending | Milestone 1–2 |
 | **7. Interactive Studio, Scene Editing & Preview** | ⏳ Pending | Milestone 2 |
