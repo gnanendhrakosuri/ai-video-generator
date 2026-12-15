@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { WordTiming } from "../types/manifest";
 
 interface WordChunk {
@@ -66,6 +66,16 @@ export const Subtitles: React.FC<{
     >
       {activeChunk.words.map((w, idx) => {
         const isActive = currentMs >= w.startMs && currentMs <= w.endMs + 80;
+        const wordStartFrame = Math.floor((w.startMs / 1000) * fps);
+        const pop = isActive
+          ? spring({
+              frame: Math.max(0, relativeFrame - wordStartFrame),
+              fps,
+              config: { damping: 14, stiffness: 220 },
+            })
+          : 0;
+        const wordScale = isActive ? interpolate(pop, [0, 1], [1, 1.08]) : 1;
+
         return (
           <span
             key={`${w.startMs}-${idx}`}
@@ -78,8 +88,7 @@ export const Subtitles: React.FC<{
               textTransform: "uppercase",
               letterSpacing: "-0.02em",
               color: isActive ? "#FFD60A" : "#FFFFFF",
-              transform: isActive ? "scale(1.08)" : "scale(1)",
-              transition: "transform 60ms ease-out",
+              transform: `scale(${wordScale})`,
               textShadow:
                 "0 4px 16px rgba(0,0,0,0.9), 0 2px 4px rgba(0,0,0,0.95), -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000",
             }}

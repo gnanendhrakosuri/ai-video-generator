@@ -15,13 +15,16 @@ export async function generateStoryboard(params: {
   const sceneCount = Math.max(4, Math.min(7, Math.round(params.targetDurationSec / 8)));
   const targetWords = Math.round(params.targetDurationSec * 2.3); // ~140 wpm natural Reels pace
 
+  const orientation =
+    params.aspectRatio === "9:16" ? "vertical 9:16" : "horizontal 16:9";
+
   const systemInstruction = [
     "You are an expert short-form Instagram Reels scriptwriter and visual director.",
     "Always return valid JSON matching the requested schema, with no markdown fences.",
     "Write punchy, conversational narration meant to be spoken aloud by an AI voiceover.",
     "Do NOT include stage directions, emojis, or hashtags inside narrationText.",
     "Keep onScreenText very short (2 to 5 words max) for crisp mobile readability.",
-    "Make visualPrompt vivid, cinematic, vertical 9:16 photography/illustration style, with no text in the image.",
+    `Make visualPrompt vivid, cinematic, ${orientation} photography/illustration style, with no text in the image.`,
   ].join(" ");
 
   const userPrompt = `Create a ${params.targetDurationSec}-second Instagram Reel (${params.aspectRatio}) storyboard about:
@@ -43,7 +46,7 @@ Return JSON with this exact shape:
       "targetDurationSec": 7,
       "narrationText": "Spoken voiceover text only",
       "visualDescription": "What viewer sees",
-      "visualPrompt": "Detailed vertical 9:16 cinematic image prompt, no text",
+      "visualPrompt": "Detailed ${orientation} cinematic image prompt, no text",
       "onScreenText": "2-4 WORD TITLE",
       "transition": "fade",
       "motion": "ken-burns-in"
@@ -55,6 +58,7 @@ Return JSON with this exact shape:
 
   const response = await fetch(url, {
     method: "POST",
+    signal: AbortSignal.timeout(30_000),
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": apiKey,
@@ -98,6 +102,14 @@ Return JSON with this exact shape:
     .replace(/```\s*$/i, "")
     .trim();
 
-  const parsed = JSON.parse(cleaned);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch (err) {
+    throw new Error(
+      `Failed to parse Gemini JSON response: ${err instanceof Error ? err.message : String(err)}. Raw snippet: ${cleaned.slice(0, 200)}`
+    );
+  }
+
   return StoryboardSchema.parse(parsed);
 }

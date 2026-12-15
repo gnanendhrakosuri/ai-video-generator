@@ -1,4 +1,5 @@
 import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
+import type { VideoManifest } from "@/types/manifest";
 
 export type AspectRatio = "9:16" | "16:9";
 export type GenerationMode = "standard" | "premium";
@@ -51,7 +52,7 @@ export interface IProject extends Document {
   };
   status: ProjectStatus;
   scenes: ISceneSubdoc[];
-  manifest?: Record<string, unknown>;
+  manifest?: VideoManifest;
   outputVideoKey?: string;
   durationSec?: number;
   createdAt: Date;

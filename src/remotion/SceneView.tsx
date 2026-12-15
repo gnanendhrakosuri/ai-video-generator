@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -50,14 +51,26 @@ export const SceneView: React.FC<{
           transform: `scale(${scale}) translateX(${translateX}px)`,
         }}
       >
-        <Img
-          src={staticFile(scene.visual.publicPath)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
+        {scene.visual.type === "video" ? (
+          <OffthreadVideo
+            muted
+            src={staticFile(scene.visual.publicPath)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        ) : (
+          <Img
+            src={staticFile(scene.visual.publicPath)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        )}
       </AbsoluteFill>
 
       {/* Top & bottom gradient scrims for crisp mobile text contrast */}
