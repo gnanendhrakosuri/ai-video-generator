@@ -14,7 +14,7 @@
 | **1. Architecture & Planning Docs** | ✅ Completed | PRD, SDD, Prototype Design, MongoDB Design, API Design, Status |
 | **2. UI/UX Designs (Google Stitch)** | ✅ Completed | 7 Creative AI Studio screens + StitchMCP connected |
 | **3. Core Video Pipeline Prototype** | ✅ Completed | Gemini + Edge TTS + Remotion 9:16 MP4 verified |
-| **4. SaaS Foundation (Next.js + MongoDB + Storage)** | 🟡 In Progress | Next.js, Theme & MongoDB done (#23–#25); R2/S3 & encryption pending |
+| **4. SaaS Foundation (Next.js + MongoDB + Storage)** | ✅ Completed | Next.js, Theme, MongoDB, S3/R2 client & AES-256-GCM (#23–#27) |
 | **5. Auth & User Management** | ⏳ Pending | Milestone 1 |
 | **6. UI Pages & Theme (Stitch → Next.js)** | ⏳ Pending | Milestone 1–2 |
 | **7. Interactive Studio, Scene Editing & Preview** | ⏳ Pending | Milestone 2 |
@@ -52,8 +52,8 @@
 | 23 | Next.js (App Router) + Tailwind + shadcn/ui Setup | Milestone 1 (Foundation) | ✅ Completed | Core web app scaffold (`next`, Tailwind v4, `Button`/`Card`, `components.json`) |
 | 24 | Light / Dark Theme Toggle & Tokens | Milestone 1 (Foundation) | ✅ Completed | `#f9f9ff` / `#0B0F19` + `#635bff` accent + `ThemeToggle` |
 | 25 | MongoDB + Mongoose Connection & Schemas | Milestone 1 (Foundation) | ✅ Completed | `src/db/connect.ts` + all 7 models & indexes in `src/db/models/` |
-| 26 | S3 / Cloudflare R2 Storage Client | Milestone 1 (Foundation) | ⏳ Pending | Upload, presigned URLs & asset cleanup |
-| 27 | AES-256-GCM Token Encryption Utility | Milestone 1 (Foundation) | ⏳ Pending | Encrypt Instagram OAuth tokens at rest |
+| 26 | S3 / Cloudflare R2 Storage Client | Milestone 1 (Foundation) | ✅ Completed | `src/lib/storage.ts` (upload, presigned URLs, batch delete) |
+| 27 | AES-256-GCM Token Encryption Utility | Milestone 1 (Foundation) | ✅ Completed | `src/lib/crypto.ts` (`encryptToken` / `decryptToken`) |
 | 28 | User Sign Up (`POST /api/auth/register`) & UI | Milestone 1 (Auth) | ⏳ Pending | Email, password hashing, validation |
 | 29 | User Login (`POST /api/auth/login`) & UI | Milestone 1 (Auth) | ⏳ Pending | HTTP-only session cookie |
 | 30 | User Logout & Auth Route Protection | Milestone 1 (Auth) | ⏳ Pending | `POST /api/auth/logout` + middleware |
