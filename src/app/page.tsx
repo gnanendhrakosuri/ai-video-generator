@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Sparkles, Film, Mic2, CalendarClock } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,15 @@ export default function HomePage() {
             </span>
           </div>
           <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground"
+            >
+              Sign In
+            </Link>
+            <Link href="/register">
+              <Button size="sm">Get Started</Button>
+            </Link>
             <ThemeToggle />
           </div>
         </div>
