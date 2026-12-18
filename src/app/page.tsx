@@ -56,7 +56,7 @@ export default function HomePage() {
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
-              Milestone 1 • Next.js App Router Ready
+              Creative AI Studio • Instagram Reels
             </span>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               AI-Powered Video Creation Platform

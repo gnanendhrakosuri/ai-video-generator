@@ -225,8 +225,8 @@ export function ProjectsClient({
           <CardHeader>
             <CardTitle>Create New Reel Project</CardTitle>
             <CardDescription>
-              Start a draft project. Storyboard &amp; video generation controls
-              will connect here in Milestone 1–2.
+              Start a draft project and configure its topic, language,
+              voiceover, and target duration.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleCreate}>

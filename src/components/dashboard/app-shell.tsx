@@ -78,7 +78,7 @@ export function AppShell({ user, children }: AppShellProps) {
                 <div
                   key={item.href}
                   className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted-foreground/70"
-                  title="Coming in next milestone"
+                  title="Coming soon"
                 >
                   <span className="flex items-center gap-2.5">
                     <Icon className="h-4 w-4" />
