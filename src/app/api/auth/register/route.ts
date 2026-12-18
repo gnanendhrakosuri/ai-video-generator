@@ -2,6 +2,7 @@ import { z } from "zod";
 import { connectDB } from "@/db/connect";
 import { User } from "@/db/models";
 import {
+  getAuthSecret,
   hashPassword,
   signSessionToken,
   setSessionCookie,
@@ -32,6 +33,9 @@ export async function POST(request: Request) {
     }
 
     const { name, email, password } = parsed.data;
+
+    // Validate AUTH_SECRET before persisting user to avoid orphaned accounts
+    getAuthSecret();
 
     await connectDB();
 

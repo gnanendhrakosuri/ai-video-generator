@@ -61,7 +61,10 @@ export function AuthForm({ mode }: AuthFormProps) {
         return;
       }
 
-      const safeNext = nextPath.startsWith("/") ? nextPath : "/dashboard";
+      const safeNext =
+        nextPath.startsWith("/") && !nextPath.startsWith("//")
+          ? nextPath
+          : "/dashboard";
       router.push(safeNext);
       router.refresh();
     } catch {
