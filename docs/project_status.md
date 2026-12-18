@@ -16,7 +16,7 @@
 | **3. Core Video Pipeline Prototype** | ✅ Completed | Gemini + Edge TTS + Remotion 9:16 MP4 verified |
 | **4. SaaS Foundation (Next.js + MongoDB + Storage)** | ✅ Completed | Next.js, Theme, MongoDB, S3/R2 client & AES-256-GCM (#23–#27) |
 | **5. Auth & User Management** | ✅ Completed | Register, Login, Logout, Middleware, Password Reset & Settings (#28–#32) |
-| **6. UI Pages & Theme (Stitch → Next.js)** | ⏳ Pending | Milestone 1–2 |
+| **6. UI Pages & Theme (Stitch → Next.js)** | 🟡 In Progress | Dashboard & My Projects done (#33–#34); Studio, Calendar & Accounts pending |
 | **7. Interactive Studio, Scene Editing & Preview** | ⏳ Pending | Milestone 2 |
 | **8. Instagram Publishing & Content Calendar** | ⏳ Pending | Milestone 3 |
 | **9. Admin Dashboard & Cost Monitoring** | ⏳ Pending | Milestone 3 |
@@ -59,9 +59,9 @@
 | 30 | User Logout & Auth Route Protection | Milestone 1 (Auth) | ✅ Completed | `POST /api/auth/logout` + `src/middleware.ts` RBAC |
 | 31 | Forgot & Reset Password Flow | Milestone 1 (Auth) | ✅ Completed | `/api/auth/forgot-password`, `/api/auth/reset-password`, `/forgot-password` & `/reset-password` |
 | 32 | Profile & Change Password in Settings | Milestone 1 (Auth) | ✅ Completed | `GET/PATCH /api/users/me` + `/settings` UI |
-| 33 | Main Homepage Dashboard Page (Next.js) | Milestone 1 (UI) | ⏳ Pending | Convert Stitch screen; remove billing/analytics |
-| 34 | My Projects Page (Next.js) | Milestone 1 (UI) | ⏳ Pending | Filter by status, search, cards |
-| 35 | Create, Rename & Delete Project APIs | Milestone 1 (Projects) | ⏳ Pending | `POST/PATCH/DELETE /api/projects` + R2 cleanup |
+| 33 | Main Homepage Dashboard Page (Next.js) | Milestone 1 (UI) | ✅ Completed | `AppShell` + `/dashboard` KPIs & recent projects |
+| 34 | My Projects Page (Next.js) | Milestone 1 (UI) | ✅ Completed | `/projects` status filter, search, create, rename & delete |
+| 35 | Create, Rename & Delete Project APIs | Milestone 1 (Projects) | ✅ Completed | `GET/POST /api/projects` & `GET/PATCH/DELETE /api/projects/[id]` + R2 cleanup |
 | 36 | Port Prototype Pipeline to SaaS + Inngest `/api/inngest` | Milestone 1 (Pipeline) | ⏳ Pending | Save assets to R2/S3 & job state to MongoDB |
 | 37 | Async Job Status Polling (`GET /api/projects/:id/status`) | Milestone 1 (Pipeline) | ⏳ Pending | Live `currentStep` progress + MP4 URL |
 | 38 | Background Music + Audio Ducking in Remotion | Milestone 1 (Pipeline) | ⏳ Pending | Low-volume music (`0.12`) under narration |
