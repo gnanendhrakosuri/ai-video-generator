@@ -7,6 +7,7 @@ import {
   setSessionCookie,
 } from "@/lib/auth";
 import { okJson, errorJson } from "@/lib/api-response";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").toLowerCase(),
@@ -15,6 +16,15 @@ const loginSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit(`login:${ip}`, 15, 60_000);
+    if (!rate.allowed) {
+      return errorJson(
+        "RATE_LIMITED",
+        `Too many login attempts. Try again in ${rate.retryAfterSec}s.`,
+        429
+      );
+    }
     const body = await request.json().catch(() => null);
     const parsed = loginSchema.safeParse(body);
 

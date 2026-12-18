@@ -76,7 +76,10 @@ export async function middleware(request: NextRequest) {
   if (matchesPrefix(pathname, PROTECTED_PAGE_PREFIXES)) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("next", pathname);
+      const nextTarget = request.nextUrl.search
+        ? `${pathname}${request.nextUrl.search}`
+        : pathname;
+      loginUrl.searchParams.set("next", nextTarget);
       return NextResponse.redirect(loginUrl);
     }
 

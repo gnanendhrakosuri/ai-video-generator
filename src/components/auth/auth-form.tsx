@@ -62,7 +62,9 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
 
       const safeNext =
-        nextPath.startsWith("/") && !nextPath.startsWith("//")
+        nextPath.startsWith("/") &&
+        !nextPath.startsWith("//") &&
+        !nextPath.startsWith("/\\")
           ? nextPath
           : "/dashboard";
       router.push(safeNext);

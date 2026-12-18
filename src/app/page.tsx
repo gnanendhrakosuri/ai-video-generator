@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Sparkles, Film, Mic2, CalendarClock } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -36,17 +36,9 @@ const modules = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-card/80 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="text-base font-semibold tracking-tight">
-              Creative AI Studio
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
+      <SiteHeader
+        rightSlot={
+          <>
             <Link
               href="/login"
               className="text-sm font-medium text-muted-foreground hover:text-foreground"
@@ -56,10 +48,9 @@ export default function HomePage() {
             <Link href="/register">
               <Button size="sm">Get Started</Button>
             </Link>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+          </>
+        }
+      />
 
       <main className="mx-auto max-w-6xl px-6 py-12">
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

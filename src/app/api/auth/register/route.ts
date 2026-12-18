@@ -8,6 +8,7 @@ import {
   setSessionCookie,
 } from "@/lib/auth";
 import { okJson, errorJson } from "@/lib/api-response";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(80),
@@ -15,11 +16,20 @@ const registerSchema = z.object({
   password: z
     .string()
     .min(8, "Password must be at least 8 characters.")
-    .max(128),
+    .max(72, "Password must be at most 72 characters."),
 });
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit(`register:${ip}`, 10, 60_000);
+    if (!rate.allowed) {
+      return errorJson(
+        "RATE_LIMITED",
+        `Too many registration attempts. Try again in ${rate.retryAfterSec}s.`,
+        429
+      );
+    }
     const body = await request.json().catch(() => null);
     const parsed = registerSchema.safeParse(body);
 
@@ -69,6 +79,18 @@ export async function POST(request: Request) {
 
     return okJson({ user: sessionUser }, 201);
   } catch (err) {
+    if (
+      typeof err === "object" &&
+      err !== null &&
+      "code" in err &&
+      (err as { code?: number }).code === 11000
+    ) {
+      return errorJson(
+        "EMAIL_EXISTS",
+        "An account with this email already exists.",
+        409
+      );
+    }
     console.error("POST /api/auth/register error:", err);
     return errorJson(
       "INTERNAL_ERROR",

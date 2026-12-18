@@ -36,8 +36,9 @@ export async function signSessionToken(user: SessionUser): Promise<string> {
 export async function verifySessionToken(
   token: string
 ): Promise<SessionUser | null> {
+  const secret = getAuthSecret();
   try {
-    const { payload } = await jwtVerify(token, getAuthSecret());
+    const { payload } = await jwtVerify(token, secret);
     if (!payload.sub || typeof payload.email !== "string") {
       return null;
     }
