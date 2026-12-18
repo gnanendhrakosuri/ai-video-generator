@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import mongoose from "mongoose";
 import { z } from "zod";
 import { connectDB } from "@/db/connect";
@@ -10,7 +12,7 @@ import {
 import { getVerifiedDbUser } from "@/lib/auth";
 import { okJson, errorJson } from "@/lib/api-response";
 import { ALLOWED_VOICE_IDS } from "@/lib/project-constants";
-import { deleteObjects } from "@/lib/storage";
+import { deleteObjects, isStorageConfigured } from "@/lib/storage";
 
 const updateProjectSchema = z.object({
   title: z.string().trim().min(1, "Title cannot be empty.").max(120).optional(),
@@ -199,15 +201,28 @@ export async function DELETE(
       if (scene.visualKey) keys.add(scene.visualKey);
     }
 
-    if (keys.size > 0) {
+    const s3Keys = Array.from(keys).filter((k) => !k.startsWith("/"));
+    if (s3Keys.length > 0 && isStorageConfigured()) {
       try {
-        await deleteObjects(Array.from(keys));
+        await deleteObjects(s3Keys);
       } catch (storageErr) {
         console.warn(
           "R2/S3 cleanup warning during project delete:",
           storageErr
         );
       }
+    }
+
+    // Clean up local prototype/fallback assets & renders on disk
+    const publicDir = path.resolve(process.cwd(), "public");
+    await fs
+      .rm(path.join(publicDir, "assets", id), { recursive: true, force: true })
+      .catch(() => {});
+    if (project.outputVideoKey?.startsWith("/renders/")) {
+      const renderFile = path.basename(project.outputVideoKey);
+      await fs
+        .rm(path.join(publicDir, "renders", renderFile), { force: true })
+        .catch(() => {});
     }
 
     await Promise.all([

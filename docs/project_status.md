@@ -62,8 +62,8 @@
 | 33 | Main Homepage Dashboard Page (Next.js) | Milestone 1 (UI) | ✅ Completed | `AppShell` + `/dashboard` KPIs & recent projects |
 | 34 | My Projects Page (Next.js) | Milestone 1 (UI) | ✅ Completed | `/projects` status filter, search, create, rename & delete |
 | 35 | Create, Rename & Delete Project APIs | Milestone 1 (Projects) | ✅ Completed | `GET/POST /api/projects` & `GET/PATCH/DELETE /api/projects/[id]` + R2 cleanup |
-| 36 | Port Prototype Pipeline to SaaS + Inngest `/api/inngest` | Milestone 1 (Pipeline) | ⏳ Pending | Save assets to R2/S3 & job state to MongoDB |
-| 37 | Async Job Status Polling (`GET /api/projects/:id/status`) | Milestone 1 (Pipeline) | ⏳ Pending | Live `currentStep` progress + MP4 URL |
+| 36 | Port Prototype Pipeline to SaaS + Inngest `/api/inngest` | Milestone 1 (Pipeline) | ✅ Completed | `src/inngest/saas-generate.ts`, `/api/inngest`, `POST /api/projects/[id]/generate` |
+| 37 | Async Job Status Polling (`GET /api/projects/:id/status`) | Milestone 1 (Pipeline) | ✅ Completed | Live `currentStep` progress + MP4 URL in `/projects` |
 | 38 | Background Music + Audio Ducking in Remotion | Milestone 1 (Pipeline) | ⏳ Pending | Low-volume music (`0.12`) under narration |
 | 39 | Dockerized Remotion Render Sandbox Worker | Milestone 1 (Pipeline) | ⏳ Pending | Isolate Chromium + FFmpeg rendering |
 | 40 | AI Idea Generator Page & API (`POST /api/ideas/generate`) | Milestone 2 (Studio) | ⏳ Pending | Topics, hooks, angles (`en-IN` / `te-IN`) |

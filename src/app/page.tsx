@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Sparkles, Film, Mic2, CalendarClock } from "lucide-react";
+import { getSessionUser } from "@/lib/auth";
 import { SiteHeader } from "@/components/site-header";
+import { LogoutButton } from "@/components/auth/logout-button";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -33,22 +35,36 @@ const modules = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getSessionUser();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader
+        href={user ? "/dashboard" : "/"}
         rightSlot={
-          <>
-            <Link
-              href="/login"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground"
-            >
-              Sign In
-            </Link>
-            <Link href="/register">
-              <Button size="sm">Get Started</Button>
-            </Link>
-          </>
+          user ? (
+            <>
+              <Link href="/dashboard">
+                <Button size="sm" variant="outline">
+                  Dashboard
+                </Button>
+              </Link>
+              <LogoutButton />
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground"
+              >
+                Sign In
+              </Link>
+              <Link href="/register">
+                <Button size="sm">Get Started</Button>
+              </Link>
+            </>
+          )
         }
       />
 

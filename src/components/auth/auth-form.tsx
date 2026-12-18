@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +21,6 @@ interface AuthFormProps {
 }
 
 export function AuthForm({ mode }: AuthFormProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next") || "/dashboard";
 
@@ -50,13 +49,13 @@ export function AuthForm({ mode }: AuthFormProps) {
         body: JSON.stringify(payload),
       });
 
-      const json = (await res.json()) as {
-        ok: boolean;
+      const json = (await res.json().catch(() => null)) as {
+        ok?: boolean;
         error?: { message?: string };
-      };
+      } | null;
 
-      if (!res.ok || !json.ok) {
-        setError(json.error?.message || "Authentication failed.");
+      if (!res.ok || !json?.ok) {
+        setError(json?.error?.message || "Authentication failed.");
         setLoading(false);
         return;
       }
@@ -67,8 +66,9 @@ export function AuthForm({ mode }: AuthFormProps) {
         !nextPath.startsWith("/\\")
           ? nextPath
           : "/dashboard";
-      router.push(safeNext);
-      router.refresh();
+
+      // Full navigation ensures the browser sends the newly set HttpOnly cookie cleanly
+      window.location.assign(safeNext);
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);

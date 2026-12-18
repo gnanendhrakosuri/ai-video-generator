@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "dev:server": "tsx watch src/server.ts",
-    "dev:inngest": "npx inngest-cli@latest dev -u http://localhost:3001/api/inngest",
+    "dev:inngest": "npx inngest-cli@latest dev -u http://localhost:3000/api/inngest",
     "remotion:studio": "npx remotion studio src/remotion/index.ts",
     "test:pipeline": "tsx src/scripts/run-prototype.ts",
     "typecheck": "tsc --noEmit"

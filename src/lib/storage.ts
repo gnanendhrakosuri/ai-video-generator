@@ -9,6 +9,15 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 let cachedClient: S3Client | null = null;
 
+/** Return true when S3 / Cloudflare R2 credentials and bucket are configured. */
+export function isStorageConfigured(): boolean {
+  return Boolean(
+    process.env.S3_BUCKET &&
+      process.env.S3_ACCESS_KEY_ID &&
+      process.env.S3_SECRET_ACCESS_KEY
+  );
+}
+
 function getBucket(): string {
   const bucket = process.env.S3_BUCKET;
   if (!bucket) {

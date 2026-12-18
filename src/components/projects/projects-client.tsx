@@ -12,6 +12,8 @@ import {
   Loader2,
   Film,
   Mic2,
+  Sparkles,
+  Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { STATUS_STYLES, VOICE_OPTIONS } from "@/lib/project-constants";
@@ -73,12 +75,140 @@ export function ProjectsClient({
   const [creating, setCreating] = React.useState(false);
   const [formError, setFormError] = React.useState<string | null>(null);
 
-  // Rename & delete state
+  // Rename, delete & generation state
   const [editingId, setEditingId] = React.useState<string | null>(null);
   const [editingTitle, setEditingTitle] = React.useState("");
   const [confirmDeleteId, setConfirmDeleteId] = React.useState<string | null>(null);
   const [busyId, setBusyId] = React.useState<string | null>(null);
   const [actionError, setActionError] = React.useState<string | null>(null);
+  const [jobSteps, setJobSteps] = React.useState<Record<string, string>>({});
+  const [videoUrls, setVideoUrls] = React.useState<Record<string, string>>({});
+
+  const processingIds = React.useMemo(
+    () => items.filter((p) => p.status === "processing").map((p) => p.id),
+    [items]
+  );
+
+  const pollingRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (processingIds.length === 0) return;
+
+    const timer = setInterval(async () => {
+      if (pollingRef.current) return;
+      pollingRef.current = true;
+      try {
+        await Promise.all(
+          processingIds.map(async (id) => {
+            try {
+              const res = await fetch(`/api/projects/${id}/status`);
+              if (!res.ok) return;
+              const json = (await res.json()) as {
+                ok: boolean;
+                data?: {
+                  projectStatus: ProjectListItem["status"];
+                  durationSec: number | null;
+                  videoUrl: string | null;
+                  job: {
+                    currentStep: string | null;
+                    errorMessage: string | null;
+                  } | null;
+                };
+              };
+              if (!json.ok || !json.data) return;
+
+              const { projectStatus, durationSec, videoUrl, job } = json.data;
+              if (job?.currentStep) {
+                setJobSteps((prev) => ({ ...prev, [id]: job.currentStep! }));
+              }
+              if (videoUrl) {
+                setVideoUrls((prev) => ({ ...prev, [id]: videoUrl }));
+              }
+              if (projectStatus !== "processing") {
+                setItems((prev) =>
+                  prev.map((item) =>
+                    item.id === id
+                      ? {
+                          ...item,
+                          status: projectStatus,
+                          durationSec: durationSec ?? item.durationSec,
+                          hasVideo: Boolean(videoUrl) || item.hasVideo,
+                        }
+                      : item
+                  )
+                );
+                if (projectStatus === "failed" && job?.errorMessage) {
+                  setActionError(job.errorMessage);
+                }
+              }
+            } catch {
+              // Ignore transient polling errors
+            }
+          })
+        );
+      } finally {
+        pollingRef.current = false;
+      }
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [processingIds]);
+
+  async function handleGenerate(id: string) {
+    setActionError(null);
+    setBusyId(id);
+    try {
+      const res = await fetch(`/api/projects/${id}/generate`, {
+        method: "POST",
+      });
+      const json = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: { message?: string };
+      } | null;
+
+      if (!res.ok || !json?.ok) {
+        setActionError(json?.error?.message || "Unable to start generation.");
+        return;
+      }
+
+      setItems((prev) =>
+        prev.map((item) =>
+          item.id === id ? { ...item, status: "processing" } : item
+        )
+      );
+      setJobSteps((prev) => ({ ...prev, [id]: "queued" }));
+    } catch {
+      setActionError("Network error while starting generation.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleDownload(id: string) {
+    const cached = videoUrls[id];
+    if (cached) {
+      window.open(cached, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setBusyId(id);
+    try {
+      const res = await fetch(`/api/projects/${id}/status`);
+      const json = (await res.json()) as {
+        ok: boolean;
+        data?: { videoUrl: string | null };
+      };
+      if (json.ok && json.data?.videoUrl) {
+        setVideoUrls((prev) => ({ ...prev, [id]: json.data!.videoUrl! }));
+        window.open(json.data.videoUrl, "_blank", "noopener,noreferrer");
+      } else {
+        setActionError("Rendered video is not available yet.");
+      }
+    } catch {
+      setActionError("Unable to fetch video download link.");
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   function handleLanguageChange(nextLang: "en-IN" | "te-IN") {
     setLanguage(nextLang);
@@ -478,9 +608,15 @@ export function ProjectsClient({
                     <span>•</span>
                     <span className="capitalize">{project.generationMode}</span>
                   </div>
+                  {project.status === "processing" && jobSteps[project.id] ? (
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                      <span>Step: {jobSteps[project.id]}</span>
+                    </div>
+                  ) : null}
                 </CardContent>
 
-                <CardFooter className="justify-end gap-2 border-t border-border/60 pt-3">
+                <CardFooter className="flex-wrap justify-end gap-2 border-t border-border/60 pt-3">
                   {confirmDeleteId === project.id ? (
                     <>
                       <span className="mr-auto text-xs text-muted-foreground">
@@ -509,6 +645,32 @@ export function ProjectsClient({
                     </>
                   ) : (
                     <>
+                      {project.status === "completed" && project.hasVideo ? (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="mr-auto gap-1.5"
+                          disabled={isBusy}
+                          onClick={() => handleDownload(project.id)}
+                        >
+                          <Download className="h-3.5 w-3.5" />
+                          MP4
+                        </Button>
+                      ) : project.status !== "processing" ? (
+                        <Button
+                          size="sm"
+                          className="mr-auto gap-1.5"
+                          disabled={isBusy}
+                          onClick={() => handleGenerate(project.id)}
+                        >
+                          {isBusy ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Sparkles className="h-3.5 w-3.5" />
+                          )}
+                          Generate
+                        </Button>
+                      ) : null}
                       <Button
                         size="sm"
                         variant="ghost"
