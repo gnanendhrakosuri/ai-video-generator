@@ -67,9 +67,9 @@ export default function HomePage() {
               tokens.
             </p>
           </div>
-          <Button size="lg" disabled>
-            Create New Reel (Coming in #33)
-          </Button>
+          <Link href="/projects?new=1">
+            <Button size="lg">Create New Reel</Button>
+          </Link>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
