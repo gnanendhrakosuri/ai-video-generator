@@ -8,6 +8,7 @@ export interface SessionUser {
   email: string;
   name: string;
   role: "user" | "admin";
+  tokenVersion?: number;
 }
 
 export function getAuthSecret(): Uint8Array {
@@ -25,6 +26,7 @@ export async function signSessionToken(user: SessionUser): Promise<string> {
     email: user.email,
     name: user.name,
     role: user.role,
+    tokenVersion: user.tokenVersion ?? 0,
   })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.id)
@@ -47,6 +49,8 @@ export async function verifySessionToken(
       email: payload.email,
       name: typeof payload.name === "string" ? payload.name : "",
       role: payload.role === "admin" ? "admin" : "user",
+      tokenVersion:
+        typeof payload.tokenVersion === "number" ? payload.tokenVersion : 0,
     };
   } catch {
     return null;

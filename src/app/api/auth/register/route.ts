@@ -72,12 +72,23 @@ export async function POST(request: Request) {
       email: user.email,
       name: user.name,
       role: user.role,
+      tokenVersion: user.tokenVersion ?? 0,
     };
 
     const token = await signSessionToken(sessionUser);
     await setSessionCookie(token);
 
-    return okJson({ user: sessionUser }, 201);
+    return okJson(
+      {
+        user: {
+          id: sessionUser.id,
+          email: sessionUser.email,
+          name: sessionUser.name,
+          role: sessionUser.role,
+        },
+      },
+      201
+    );
   } catch (err) {
     if (
       typeof err === "object" &&

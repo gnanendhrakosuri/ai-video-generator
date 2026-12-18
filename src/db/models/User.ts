@@ -7,6 +7,7 @@ export interface IUser extends Document {
   passwordHash: string;
   name: string;
   role: UserRole;
+  tokenVersion: number;
   resetTokenHash?: string;
   resetTokenExpiresAt?: Date;
   lastLoginAt?: Date;
@@ -38,6 +39,10 @@ const userSchema = new Schema<IUser>(
       enum: ["user", "admin"],
       default: "user",
     },
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
     resetTokenHash: {
       type: String,
       select: false,
@@ -54,6 +59,8 @@ const userSchema = new Schema<IUser>(
     timestamps: true,
   }
 );
+
+userSchema.index({ resetTokenHash: 1 }, { sparse: true });
 
 export const User: Model<IUser> =
   mongoose.models.User || mongoose.model<IUser>("User", userSchema);

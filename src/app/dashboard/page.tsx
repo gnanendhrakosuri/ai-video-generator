@@ -1,7 +1,10 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Settings } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { SiteHeader } from "@/components/site-header";
 import { LogoutButton } from "@/components/auth/logout-button";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -25,6 +28,12 @@ export default async function DashboardPage() {
             <span className="hidden text-sm text-muted-foreground sm:inline">
               {user.email}
             </span>
+            <Link href="/settings">
+              <Button variant="outline" size="sm">
+                <Settings className="h-4 w-4" />
+                Settings
+              </Button>
+            </Link>
             <LogoutButton />
           </>
         }

@@ -15,7 +15,7 @@
 | **2. UI/UX Designs (Google Stitch)** | ✅ Completed | 7 Creative AI Studio screens + StitchMCP connected |
 | **3. Core Video Pipeline Prototype** | ✅ Completed | Gemini + Edge TTS + Remotion 9:16 MP4 verified |
 | **4. SaaS Foundation (Next.js + MongoDB + Storage)** | ✅ Completed | Next.js, Theme, MongoDB, S3/R2 client & AES-256-GCM (#23–#27) |
-| **5. Auth & User Management** | 🟡 In Progress | Register, Login, Logout & middleware done (#28–#30); Password reset & Settings pending |
+| **5. Auth & User Management** | ✅ Completed | Register, Login, Logout, Middleware, Password Reset & Settings (#28–#32) |
 | **6. UI Pages & Theme (Stitch → Next.js)** | ⏳ Pending | Milestone 1–2 |
 | **7. Interactive Studio, Scene Editing & Preview** | ⏳ Pending | Milestone 2 |
 | **8. Instagram Publishing & Content Calendar** | ⏳ Pending | Milestone 3 |
@@ -57,8 +57,8 @@
 | 28 | User Sign Up (`POST /api/auth/register`) & UI | Milestone 1 (Auth) | ✅ Completed | Email, bcrypt password hashing, Zod validation & `/register` |
 | 29 | User Login (`POST /api/auth/login`) & UI | Milestone 1 (Auth) | ✅ Completed | HTTP-only `cas_session` cookie (JWT) & `/login` |
 | 30 | User Logout & Auth Route Protection | Milestone 1 (Auth) | ✅ Completed | `POST /api/auth/logout` + `src/middleware.ts` RBAC |
-| 31 | Forgot & Reset Password Flow | Milestone 1 (Auth) | ⏳ Pending | `/api/auth/forgot-password` & `/reset-password` |
-| 32 | Profile & Change Password in Settings | Milestone 1 (Auth) | ⏳ Pending | `GET/PATCH /api/users/me` |
+| 31 | Forgot & Reset Password Flow | Milestone 1 (Auth) | ✅ Completed | `/api/auth/forgot-password`, `/api/auth/reset-password`, `/forgot-password` & `/reset-password` |
+| 32 | Profile & Change Password in Settings | Milestone 1 (Auth) | ✅ Completed | `GET/PATCH /api/users/me` + `/settings` UI |
 | 33 | Main Homepage Dashboard Page (Next.js) | Milestone 1 (UI) | ⏳ Pending | Convert Stitch screen; remove billing/analytics |
 | 34 | My Projects Page (Next.js) | Milestone 1 (UI) | ⏳ Pending | Filter by status, search, cards |
 | 35 | Create, Rename & Delete Project APIs | Milestone 1 (Projects) | ⏳ Pending | `POST/PATCH/DELETE /api/projects` + R2 cleanup |

@@ -69,15 +69,19 @@ export async function getVerifiedDbUser(): Promise<SessionUser | null> {
 
   await connectDB();
   const user = await User.findById(session.id)
-    .select("_id email name role")
+    .select("_id email name role tokenVersion")
     .lean();
 
   if (!user) return null;
+  if ((user.tokenVersion ?? 0) !== (session.tokenVersion ?? 0)) {
+    return null;
+  }
 
   return {
     id: user._id.toString(),
     email: user.email,
     name: user.name,
     role: user.role,
+    tokenVersion: user.tokenVersion ?? 0,
   };
 }

@@ -67,12 +67,23 @@ export async function POST(request: Request) {
       email: user.email,
       name: user.name,
       role: user.role,
+      tokenVersion: user.tokenVersion ?? 0,
     };
 
     const token = await signSessionToken(sessionUser);
     await setSessionCookie(token);
 
-    return okJson({ user: sessionUser }, 200);
+    return okJson(
+      {
+        user: {
+          id: sessionUser.id,
+          email: sessionUser.email,
+          name: sessionUser.name,
+          role: sessionUser.role,
+        },
+      },
+      200
+    );
   } catch (err) {
     console.error("POST /api/auth/login error:", err);
     return errorJson(
