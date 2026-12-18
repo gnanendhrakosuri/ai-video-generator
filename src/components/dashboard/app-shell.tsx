@@ -62,7 +62,7 @@ export function AppShell({ user, children }: AppShellProps) {
           <Link href="/projects?new=1">
             <Button className="w-full justify-start gap-2" size="default">
               <Plus className="h-4 w-4" />
-              New Reel Project
+              Create New Video
             </Button>
           </Link>
         </div>

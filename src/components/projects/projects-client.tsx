@@ -338,7 +338,7 @@ export function ProjectsClient({
         <div>
           <h1 className="text-2xl font-bold tracking-tight">My Projects</h1>
           <p className="text-sm text-muted-foreground">
-            Manage your 9:16 Instagram Reel projects, drafts, and renders.
+            Manage your AI video projects, drafts, and renders.
           </p>
         </div>
         <Button
@@ -353,7 +353,7 @@ export function ProjectsClient({
       {showCreate ? (
         <Card className="border-primary/30">
           <CardHeader>
-            <CardTitle>Create New Reel Project</CardTitle>
+            <CardTitle>Create New Video Project</CardTitle>
             <CardDescription>
               Start a draft project and configure its topic, language,
               voiceover, and target duration.
@@ -528,7 +528,7 @@ export function ProjectsClient({
             <h3 className="text-base font-semibold">No matching projects</h3>
             <p className="mt-1 max-w-sm text-sm text-muted-foreground">
               {items.length === 0
-                ? "Create your first Reel project above to get started."
+                ? "Create your first video project above to get started."
                 : "Try clearing your search or switching the status filter."}
             </p>
           </CardContent>

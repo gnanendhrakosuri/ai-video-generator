@@ -62,7 +62,7 @@ export default async function DashboardPage() {
 
   const stats = [
     { label: "Total Projects", value: totalProjects, icon: Film },
-    { label: "Completed Reels", value: counts.completed, icon: CheckCircle2 },
+    { label: "Completed Videos", value: counts.completed, icon: CheckCircle2 },
     { label: "Processing", value: counts.processing, icon: Clock },
     { label: "Drafts", value: counts.draft, icon: FileEdit },
   ];
@@ -81,7 +81,7 @@ export default async function DashboardPage() {
                 Welcome back, {user.name || "Creator"}
               </CardTitle>
               <CardDescription className="max-w-xl">
-                Turn any topic into a 9:16 Instagram Reel with AI storyboards,
+                Turn any topic into a polished AI video with smart storyboards,
                 Indian English &amp; Telugu voiceovers, and Remotion motion.
               </CardDescription>
             </div>
@@ -89,7 +89,7 @@ export default async function DashboardPage() {
               <Link href="/projects?new=1">
                 <Button size="lg" className="gap-2">
                   <Plus className="h-4 w-4" />
-                  Create New Reel
+                  Create New Video
                 </Button>
               </Link>
             </div>
@@ -143,7 +143,7 @@ export default async function DashboardPage() {
                 </div>
                 <h3 className="text-base font-semibold">No projects yet</h3>
                 <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                  Create your first 9:16 Instagram Reel project to get started.
+                  Create your first AI video project to get started.
                 </p>
                 <Link href="/projects?new=1" className="mt-4">
                   <Button className="gap-2">

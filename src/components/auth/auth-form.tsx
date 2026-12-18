@@ -86,7 +86,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         </CardTitle>
         <CardDescription>
           {isRegister
-            ? "Start creating 9:16 AI Reels in Creative AI Studio."
+            ? "Start creating AI videos in Creative AI Studio."
             : "Sign in to your Creative AI Studio workspace."}
         </CardDescription>
       </CardHeader>

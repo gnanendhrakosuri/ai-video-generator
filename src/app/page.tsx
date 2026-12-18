@@ -15,7 +15,7 @@ import {
 const modules = [
   {
     title: "AI Storyboard & Script",
-    description: "Gemini-powered 9:16 scene breakdown and hooks for Reels.",
+    description: "Gemini-powered 9:16 scene breakdown and hooks for short-form videos.",
     icon: Sparkles,
   },
   {
@@ -72,7 +72,7 @@ export default async function HomePage() {
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <span className="inline-flex items-center rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
-              Creative AI Studio • Instagram Reels
+              Creative AI Studio • AI Video Platform
             </span>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               AI-Powered Video Creation Platform
@@ -84,7 +84,7 @@ export default async function HomePage() {
             </p>
           </div>
           <Link href="/projects?new=1">
-            <Button size="lg">Create New Reel</Button>
+            <Button size="lg">Create New Video</Button>
           </Link>
         </div>
 
